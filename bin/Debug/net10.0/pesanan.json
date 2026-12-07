@@ -1,0 +1,19 @@
+[
+  {
+    "Id_0109": 1,
+    "Waktu_0109": "2026-11-30T19:39:55.1286174+07:00",
+    "Kasir_0109": "kasir",
+    "Pelanggan_0109": "Najwa Erfan",
+    "Item_0109": [
+      {
+        "MenuId_0109": 1,
+        "Nama_0109": "Dubai Chewy",
+        "Harga_0109": 25000,
+        "Qty_0109": 1,
+        "Subtotal_0109": 25000
+      }
+    ],
+    "Total_0109": 25000,
+    "JumlahQty_0109": 1
+  }
+]

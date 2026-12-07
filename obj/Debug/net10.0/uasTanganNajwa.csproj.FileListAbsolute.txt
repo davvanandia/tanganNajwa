@@ -1,0 +1,14 @@
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\uasTanganNajwa.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\uasTanganNajwa.AssemblyInfoInputs.cache
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\uasTanganNajwa.AssemblyInfo.cs
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\uasTanganNajwa.csproj.CoreCompileInputs.cache
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net10.0\uasTanganNajwa.exe
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net10.0\uasTanganNajwa.deps.json
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net10.0\uasTanganNajwa.runtimeconfig.json
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net10.0\uasTanganNajwa.dll
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net10.0\uasTanganNajwa.pdb
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\uasTanganNajwa.dll
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\refint\uasTanganNajwa.dll
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\uasTanganNajwa.pdb
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\uasTanganNajwa.genruntimeconfig.cache
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net10.0\ref\uasTanganNajwa.dll

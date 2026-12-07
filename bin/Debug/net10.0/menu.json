@@ -1,0 +1,26 @@
+[
+  {
+    "Id_0109": 1,
+    "Nama_0109": "Dubai Chewy",
+    "Kategori_0109": "Makanan",
+    "Harga_0109": 25000
+  },
+  {
+    "Id_0109": 2,
+    "Nama_0109": "Mie Ayam",
+    "Kategori_0109": "Makanan",
+    "Harga_0109": 18000
+  },
+  {
+    "Id_0109": 3,
+    "Nama_0109": "Es Teh",
+    "Kategori_0109": "Minuman",
+    "Harga_0109": 5000
+  },
+  {
+    "Id_0109": 4,
+    "Nama_0109": "Kopi Susu",
+    "Kategori_0109": "Minuman",
+    "Harga_0109": 15000
+  }
+]

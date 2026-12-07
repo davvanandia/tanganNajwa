@@ -1,0 +1,17 @@
+      TANGAN NAJWA
+    Struk Pembelian
+==================================
+No      : #1
+Tanggal : 2026-12-07 10:41
+Kasir   : kasir
+Pelanggan: Caca Lagi
+==================================
+Dubai Chewy Cookie
+  1 x Rp 25.000  = Rp 25.000
+Kopi Susu Jago
+  10 x Rp 8.000  = Rp 80.000
+==================================
+TOTAL : Rp 105.000
+Bayar : QRIS
+==================================
+    Terima kasih!

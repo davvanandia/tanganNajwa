@@ -1,0 +1,14 @@
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net8.0-windows\TanganNajwaPOS.exe
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net8.0-windows\TanganNajwaPOS.deps.json
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net8.0-windows\TanganNajwaPOS.runtimeconfig.json
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net8.0-windows\TanganNajwaPOS.dll
+C:\Users\Davina\Documents\uasTanganNajwa\bin\Debug\net8.0-windows\TanganNajwaPOS.pdb
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\uasTanganNajwa.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\uasTanganNajwa.AssemblyInfoInputs.cache
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\uasTanganNajwa.AssemblyInfo.cs
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\uasTanganNajwa.csproj.CoreCompileInputs.cache
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\TanganNajwaPOS.dll
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\refint\TanganNajwaPOS.dll
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\TanganNajwaPOS.pdb
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\uasTanganNajwa.genruntimeconfig.cache
+C:\Users\Davina\Documents\uasTanganNajwa\obj\Debug\net8.0-windows\ref\TanganNajwaPOS.dll

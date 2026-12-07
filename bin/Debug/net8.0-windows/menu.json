@@ -1,0 +1,38 @@
+[
+  {
+    "Id": 1,
+    "Nama": "Nasi Goreng",
+    "Kategori": "Makanan",
+    "Harga": 20000
+  },
+  {
+    "Id": 2,
+    "Nama": "Mie Ayam",
+    "Kategori": "Makanan",
+    "Harga": 18000
+  },
+  {
+    "Id": 3,
+    "Nama": "Es Teh",
+    "Kategori": "Minuman",
+    "Harga": 5000
+  },
+  {
+    "Id": 4,
+    "Nama": "Kopi Susu",
+    "Kategori": "Minuman",
+    "Harga": 15000
+  },
+  {
+    "Id": 5,
+    "Nama": "Nasi Goreng",
+    "Kategori": "Makanan",
+    "Harga": 20000
+  },
+  {
+    "Id": 6,
+    "Nama": "Dubai Chewy",
+    "Kategori": "Makanan",
+    "Harga": 25000
+  }
+]

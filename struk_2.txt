@@ -1,0 +1,17 @@
+      TANGAN NAJWA
+    Struk Pembelian
+================================
+No       : #2
+Tanggal  : 2026-12-08 21:00
+Kasir    : kasir
+Pelanggan: juwa
+================================
+Dubai Chewy Cookie
+  2 x Rp 25.000  = Rp 50.000
+================================
+TOTAL : Rp 50.000
+Bayar : Cash
+================================
+    Terima kasih!
+
+

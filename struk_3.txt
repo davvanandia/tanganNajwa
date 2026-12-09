@@ -1,0 +1,17 @@
+      TANGAN NAJWA
+    Struk Pembelian
+================================
+No       : #3
+Tanggal  : 2026-12-08 21:13
+Kasir    : kasir
+Pelanggan: Rebecha
+================================
+Air Mineral
+  10 x Rp 5.000  = Rp 50.000
+================================
+TOTAL : Rp 50.000
+Bayar : Debit
+================================
+    Terima kasih!
+
+

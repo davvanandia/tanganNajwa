@@ -1,0 +1,17 @@
+      TANGAN NAJWA
+    Struk Pembelian
+================================
+No       : #7
+Tanggal  : 2026-12-08 21:32
+Kasir    : kasir
+Pelanggan: Rafli
+================================
+Kopi Susu Keluarga
+  1 x Rp 16.000  = Rp 16.000
+================================
+TOTAL : Rp 16.000
+Bayar : QRIS
+================================
+    Terima kasih!
+
+

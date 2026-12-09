@@ -1,0 +1,377 @@
+============================================================
+PSEUDOCODE APLIKASI POS "TANGAN NAJWA"
+Kelas    : JS1SI-26-REG-05
+Kelompok : 01
+============================================================
+
+DEKLARASI GLOBAL
+    // Data Menu (Array 1 Dimensi)
+    menuNama       : array[1..100] of string
+    menuKategori   : array[1..100] of string
+    menuHarga      : array[1..100] of integer
+    jumlahMenu     : integer
+
+    // Data Pesanan (Array 1 Dimensi untuk Header)
+    pesananNo         : array[1..100] of integer
+    pesananPelanggan  : array[1..100] of string
+    pesananKasir      : array[1..100] of string
+    pesananTanggal    : array[1..100] of string
+    pesananMetode     : array[1..100] of string
+    pesananJumlahItem : array[1..100] of integer
+
+    // Data Item Pesanan (Array 2 Dimensi)
+    itemNama  : array[1..100, 1..20] of string
+    itemHarga : array[1..100, 1..20] of integer
+    itemQty   : array[1..100, 1..20] of integer
+
+    // Variabel Global Lainnya
+    jumlahPesanan : integer
+    nomorBerikut  : integer
+    printerPort   : string = "COM3" // Konfigurasi Port Printer
+
+// ==========================================================
+// PROGRAM UTAMA
+// ==========================================================
+ALGORITMA UTAMA
+    DaftarkanEncoding() // Untuk Encoding PC850 Printer
+    IsiDataAwal()
+    jalan ← true
+
+    WHILE jalan = true DO
+        PRINT "===== TANGAN NAJWA - SISTEM POS ====="
+        INPUT username
+        IF username = "0" THEN
+            jalan ← false
+        ELSE
+            INPUT password
+            IF username="admin" AND password="admin123" THEN
+                MenuAdmin()
+            ELSE IF username="kasir" AND password="kasir123" THEN
+                MenuKasir(username)
+            ELSE
+                PRINT "Username atau password salah!"
+            ENDIF
+        ENDIF
+    ENDWHILE
+    PRINT "Terima kasih!"
+END ALGORITMA UTAMA
+
+
+// ==========================================================
+// FUNGSI BANTU (VALIDASI & EXCEPTION)
+// ==========================================================
+FUNCTION BacaAngka(teks, min, maks) → integer
+    WHILE true DO
+        TRY
+            PRINT teks
+            INPUT angka
+            IF angka < min OR angka > maks THEN
+                RAISE Exception("Angka harus antara min sampai maks")
+            ENDIF
+            RETURN angka
+        CATCH FormatException
+            PRINT "Error: input harus berupa angka!"
+        CATCH OverflowException
+            PRINT "Error: angka terlalu besar!"
+        CATCH Exception
+            PRINT "Error: " + pesan
+        ENDTRY
+    ENDWHILE
+END FUNCTION
+
+FUNCTION BacaTeks(teks) → string
+    hasil ← ""
+    WHILE hasil = "" DO
+        PRINT teks
+        INPUT hasil
+        IF hasil = "" THEN
+            PRINT "Error: tidak boleh kosong!"
+        ENDIF
+    ENDWHILE
+    RETURN hasil
+END FUNCTION
+
+FUNCTION Konfirmasi(pertanyaan) → boolean
+    PRINT pertanyaan + " (y/n): "
+    INPUT jawaban
+    IF jawaban = "y" THEN RETURN true
+    ELSE RETURN false
+END FUNCTION
+
+
+// ==========================================================
+// PANEL ADMIN (CRUD MENU & LAPORAN)
+// ==========================================================
+PROCEDURE MenuAdmin()
+    pilih ← -1
+    WHILE pilih ≠ 0 DO
+        PRINT "===== PANEL ADMIN ====="
+        PRINT "1. Lihat/Cari/Filter menu"
+        PRINT "2. Tambah menu"
+        PRINT "3. Ubah menu"
+        PRINT "4. Hapus menu"
+        PRINT "5. Laporan Penjualan & Riwayat" // FITUR BARU
+        PRINT "0. Logout"
+        pilih ← BacaAngka("Pilih: ", 0, 5)
+        TRY
+            CASE pilih OF
+                1: LihatMenuLengkap()
+                2: TambahMenu()
+                3: UbahMenu()
+                4: HapusMenu()
+                5: LaporanPenjualan()
+            ENDCASE
+        CATCH Exception
+            PRINT "Terjadi kesalahan: " + pesan
+        ENDTRY
+    ENDWHILE
+END PROCEDURE
+
+PROCEDURE TambahMenu()
+    nama ← BacaTeks("Nama menu: ")
+    kategori ← BacaTeks("Kategori: ")
+    harga ← BacaAngka("Harga: ", 1, 10000000)
+    IF jumlahMenu >= 100 THEN RAISE Exception("Data menu penuh!")
+    menuNama[jumlahMenu] ← nama
+    menuKategori[jumlahMenu] ← kategori
+    menuHarga[jumlahMenu] ← harga
+    jumlahMenu ← jumlahMenu + 1
+    PRINT "Menu berhasil ditambahkan."
+END PROCEDURE
+
+PROCEDURE HapusMenu()
+    TampilMenu()
+    IF jumlahMenu = 0 THEN RETURN
+    nomor ← BacaAngka("Nomor menu (0=batal): ", 0, jumlahMenu)
+    IF nomor = 0 THEN RETURN
+    
+    IF Konfirmasi("Yakin hapus?") THEN
+        hapus ← nomor - 1
+        FOR i ← hapus TO jumlahMenu - 2 DO // Geser array ke kiri
+            menuNama[i] ← menuNama[i+1]
+            menuKategori[i] ← menuKategori[i+1]
+            menuHarga[i] ← menuHarga[i+1]
+        ENDFOR
+        jumlahMenu ← jumlahMenu - 1
+        PRINT "Menu dihapus."
+    ENDIF
+END PROCEDURE
+
+// [FUNGSI BARU: LAPORAN PENJUALAN]
+PROCEDURE LaporanPenjualan()
+    PRINT "===== LAPORAN PENJUALAN & RIWAYAT ====="
+    IF jumlahPesanan = 0 THEN
+        PRINT "Belum ada data transaksi."
+        RETURN
+    ENDIF
+
+    // Inisialisasi variabel penghitung
+    totalPendapatan ← 0
+    totalItemTerjual ← 0
+    pendapatanQRIS ← 0
+    pendapatanCash ← 0
+    pendapatanDebit ← 0
+
+    // Array sementara untuk rekap item
+    rekapNama : array[1..100] of string
+    rekapQty : array[1..100] of integer
+    rekapPendapatan : array[1..100] of integer
+    jumlahRekap ← 0
+
+    // Loop seluruh pesanan
+    FOR i ← 1 TO jumlahPesanan DO
+        totalPesananIni ← HitungTotal(i)
+        totalPendapatan ← totalPendapatan + totalPesananIni
+
+        // Pemisahan Pendapatan berdasarkan Metode Bayar
+        IF pesananMetode[i] = "QRIS" THEN
+            pendapatanQRIS ← pendapatanQRIS + totalPesananIni
+        ELSE IF pesananMetode[i] = "Cash" THEN
+            pendapatanCash ← pendapatanCash + totalPesananIni
+        ELSE IF pesananMetode[i] = "Debit" THEN
+            pendapatanDebit ← pendapatanDebit + totalPesananIni
+        ENDIF
+
+        // Loop seluruh item dalam pesanan
+        FOR j ← 1 TO pesananJumlahItem[i] DO
+            namaItem ← itemNama[i, j]
+            qty ← itemQty[i, j]
+            subtotal ← itemHarga[i, j] * qty
+            totalItemTerjual ← totalItemTerjual + qty
+
+            // Cek apakah item sudah ada di array rekap
+            ketemu ← false
+            FOR k ← 1 TO jumlahRekap DO
+                IF rekapNama[k] = namaItem THEN
+                    rekapQty[k] ← rekapQty[k] + qty
+                    rekapPendapatan[k] ← rekapPendapatan[k] + subtotal
+                    ketemu ← true
+                    BREAK
+                ENDIF
+            ENDFOR
+
+            // Jika belum ada, tambahkan ke array rekap
+            IF ketemu = false THEN
+                jumlahRekap ← jumlahRekap + 1
+                rekapNama[jumlahRekap] ← namaItem
+                rekapQty[jumlahRekap] ← qty
+                rekapPendapatan[jumlahRekap] ← subtotal
+            ENDIF
+        ENDFOR
+    ENDFOR
+
+    // Tampilkan Ringkasan
+    PRINT "--- RINGKASAN PENDAPATAN ---"
+    PRINT "Total Transaksi    : " + jumlahPesanan
+    PRINT "Total Item Terjual : " + totalItemTerjual
+    PRINT "TOTAL PENDAPATAN   : " + totalPendapatan
+    PRINT "  - QRIS           : " + pendapatanQRIS
+    PRINT "  - Cash           : " + pendapatanCash
+    PRINT "  - Debit          : " + pendapatanDebit
+
+    // Tampilkan Rincian Item
+    PRINT "--- RINCIAN ITEM TERJUAL ---"
+    FOR k ← 1 TO jumlahRekap DO
+        PRINT rekapNama[k] + " | " + rekapQty[k] + " pcs | " + rekapPendapatan[k]
+    ENDFOR
+END PROCEDURE
+
+
+// ==========================================================
+// PANEL KASIR (CRUD PESANAN)
+// ==========================================================
+PROCEDURE MenuKasir(kasir)
+    pilih ← -1
+    WHILE pilih ≠ 0 DO
+        PRINT "===== PANEL KASIR ====="
+        PRINT "1. Buat | 2. Daftar | 3. Cari | 4. Filter | 5. Ubah | 6. Hapus | 7. Cetak Struk | 0. Logout"
+        pilih ← BacaAngka("Pilih: ", 0, 7)
+        TRY
+            CASE pilih OF
+                1: BuatPesanan(kasir)
+                2: DaftarPesanan()
+                3: CariPesanan()
+                4: FilterPesanan()
+                5: UbahPesanan()
+                6: HapusPesanan()
+                7: CetakStrukPilihan()
+            ENDCASE
+        CATCH Exception
+            PRINT "Terjadi kesalahan: " + pesan
+        ENDTRY
+    ENDWHILE
+END PROCEDURE
+
+PROCEDURE BuatPesanan(kasir)
+    IF jumlahPesanan >= 100 THEN RAISE Exception("Pesanan penuh!")
+    
+    p ← jumlahPesanan
+    pesananNo[p] ← nomorBerikut
+    pesananKasir[p] ← kasir
+    pesananTanggal[p] ← WaktuSekarang()
+    pesananPelanggan[p] ← BacaTeks("Nama pelanggan: ")
+    pesananJumlahItem[p] ← 0
+    
+    jumlahPesanan ← jumlahPesanan + 1
+    nomorBerikut ← nomorBerikut + 1
+
+    EditorPesanan(p) // Panggil menu tambah/edit item
+
+    IF pesananJumlahItem[p] = 0 THEN
+        HapusDataPesanan(p)
+        PRINT "Pesanan kosong, dibatalkan."
+    ELSE
+        pesananMetode[p] ← PilihMetodeBayar()
+        PRINT "Pesanan tersimpan."
+        IF Konfirmasi("Cetak struk sekarang?") THEN
+            CetakStruk(p)
+        ENDIF
+    ENDIF
+END PROCEDURE
+
+PROCEDURE EditorPesanan(p)
+    pilih ← -1
+    WHILE pilih ≠ 0 DO
+        TampilItem(p)
+        PRINT "1. Tambah Item | 2. Ubah Qty | 3. Hapus Item | 4. Ubah Nama | 5. Selesai"
+        pilih ← BacaAngka("Pilih: ", 0, 5)
+        
+        IF pilih = 1 THEN
+            TampilMenu()
+            nomorMenu ← BacaAngka("Nomor menu (0=batal): ", 0, jumlahMenu)
+            IF nomorMenu > 0 THEN
+                qty ← BacaAngka("Jumlah: ", 1, 99)
+                cari apakah menu sudah ada di pesanan
+                IF ada THEN itemQty[p, index] ← itemQty[p, index] + qty
+                ELSE
+                    itemNama[p, pesananJumlahItem[p]] ← menuNama[nomorMenu-1]
+                    itemHarga[p, pesananJumlahItem[p]] ← menuHarga[nomorMenu-1]
+                    itemQty[p, pesananJumlahItem[p]] ← qty
+                    pesananJumlahItem[p] ← pesananJumlahItem[p] + 1
+                ENDIF
+            ENDIF
+        ELSE IF pilih = 2 THEN
+            // Logika Ubah Qty...
+        ELSE IF pilih = 3 THEN
+            // Logika Hapus Item & geser array 2D...
+        ENDIF
+    ENDWHILE
+END PROCEDURE
+
+PROCEDURE CetakStruk(p)
+    // 1. Susun Teks Struk
+    struk ← "TANGAN NAJWA\n"
+    struk ← struk + "No: #" + pesananNo[p] + " | Tgl: " + pesananTanggal[p] + "\n"
+    struk ← struk + "Pelanggan: " + pesananPelanggan[p] + "\n"
+    struk ← struk + "--------------------------------\n"
+    
+    FOR j ← 0 TO pesananJumlahItem[p] - 1 DO
+        subtotal ← itemHarga[p,j] * itemQty[p,j]
+        struk ← struk + itemNama[p,j] + " " + itemQty[p,j] + "x = " + subtotal + "\n"
+    ENDFOR
+    
+    struk ← struk + "--------------------------------\n"
+    struk ← struk + "TOTAL: " + HitungTotal(p) + "\n"
+    struk ← struk + "Bayar: " + pesananMetode[p] + "\n\n\n"
+
+    // 2. Tampilkan & Simpan File
+    PRINT struk
+    TRY
+        TulisFile("struk_" + pesananNo[p] + ".txt", struk)
+        PRINT "Struk disimpan."
+    CATCH IOException
+        PRINT "Gagal simpan struk."
+    ENDTRY
+
+    // 3. Kirim ke Hardware Printer
+    CetakKePrinter(printerPort, struk)
+END PROCEDURE
+
+
+// ==========================================================
+// HARDWARE PRINTER (SERIAL PORT)
+// ==========================================================
+PROCEDURE CetakKePrinter(port, teksStruk)
+    TRY
+        BukaKoneksiSerial(port, BaudRate=115200)
+        
+        // Kirim perintah ESC/POS Inisialisasi
+        KirimByte([0x1B, 0x40]) 
+        
+        // Ubah teks ke format Encoding PC850
+        byteData ← EncodeKePC850(teksStruk)
+        KirimByte(byteData)
+        
+        // Perintah Feed kertas (3x enter)
+        KirimByte([0x0A, 0x0A, 0x0A])
+        
+        TutupKoneksiSerial()
+        PRINT ">>> STRUK BERHASIL DICETAK KE PRINTER! <<<"
+    CATCH UnauthorizedAccessException
+        PRINT "GAGAL: Port sedang dipakai aplikasi lain."
+    CATCH IOException
+        PRINT "GAGAL: Pastikan printer menyala dan terhubung."
+    CATCH Exception
+        PRINT "GAGAL MENCETAK: " + pesan
+    ENDTRY
+END PROCEDURE
